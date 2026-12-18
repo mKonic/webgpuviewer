@@ -613,8 +613,13 @@ class Image private constructor(
         }
     }
 
+    /** By [ImageStats.of]. Render thread. */
+    internal var stats: ImageStats? = null
+
     fun cleanup() {
         releaseHdr()
+        stats?.destroy()
+        stats = null
         mipmaps.forEach { it.cleanup() }
         mipmaps.clear()
         fitScratch = null
